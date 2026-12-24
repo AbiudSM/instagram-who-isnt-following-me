@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Crear el atajo de iPhone</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="estilos.css">
+<style>
+  main { max-width: 680px; margin: auto; padding: 48px 20px 72px; }
+  h1 { font-size: clamp(38px, 9vw, 60px); }
+  main > p { margin: 20px 0; }
+  main ol { list-style: decimal; margin: 28px 0; padding-left: 1.4em; }
+  main li { margin-bottom: 16px; padding-left: 6px; }
+  .boton { border: 0; color: inherit; cursor: pointer; }
+</style>
+</head>
+<body>
+<!-- Página para quien publica la web, no para las visitas. -->
+<main>
+  <h1>Crear el atajo de iPhone</h1>
+  <p>Solo tienes que hacerlo tú, una vez por idioma, desde un iPhone, iPad o Mac. Tus visitas recibirán el atajo ya hecho.</p>
+  <div class="acciones">
+    <button class="boton" type="button" data-codigo="es">Copiar en español</button>
+    <button class="boton" type="button" data-codigo="en">Copiar en inglés</button>
+  </div>
+  <ol>
+    <li>Copia el código de uno de los idiomas.</li>
+    <li>En la app <b>Atajos</b>, toca <b>+</b> y busca la acción <b>Ejecutar JavaScript en la página web</b>.</li>
+    <li>Borra el código de ejemplo que trae y pega el tuyo.</li>
+    <li>En los detalles del atajo (ⓘ), activa <b>Mostrar en la hoja para compartir</b>. En los tipos de entrada, deja solo <b>Páginas web de Safari</b>.</li>
+    <li>Ponle de nombre <b>Quién no me sigue</b> al español y <b>Who doesn’t follow me</b> al inglés.</li>
+    <li>Pruébalo en Safari, con instagram.com abierto. Antes, activa <b>Permitir ejecutar scripts</b> en Ajustes, Apps, Atajos, Avanzado.</li>
+    <li>Toca compartir en el atajo, elige <b>Copiar enlace de iCloud</b> y pega el enlace al principio de <b>marcador.js</b>, en su idioma.</li>
+  </ol>
+  <p>Si cambias <b>analizador.js</b> o los textos del panel, repite estos pasos: los atajos ya compartidos no se actualizan solos.</p>
+</main>
+<script src="analizador.js"></script>
+<script src="textos.js"></script>
+<script src="personas.js"></script>
+<script src="marcador.js"></script>
+<script>
+  for (const b of document.querySelectorAll('[data-codigo]')) {
+    const nombre = b.textContent;
+    b.addEventListener('click', async () => {
+      b.textContent = (await copiarTexto(crearCodigo.atajo(b.dataset.codigo))) ? 'Copiado' : 'No se ha podido copiar';
+      setTimeout(() => { b.textContent = nombre; }, 2500);
+    });
+  }
+</script>
+</body>
+</html>

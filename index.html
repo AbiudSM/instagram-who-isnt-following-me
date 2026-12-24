@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quién no me sigue</title>
+<meta name="description" content="Descubre a quién sigues en Instagram que no te sigue de vuelta. Sin contraseña, sin archivos y sin copiar nombres.">
+<meta name="theme-color" content="#f8b3a3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f8b3a3'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='20' cy='32' r='13'/%3E%3Ccircle cx='44' cy='32' r='13'/%3E%3C/g%3E%3Cg fill='%23260a14'%3E%3Ccircle cx='25' cy='32' r='7'/%3E%3Ccircle cx='49' cy='32' r='7'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="meta" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4M4 11l8-8 8 8"/></svg>
+  <span data-t="soltar">Suéltalo en la barra de marcadores, justo aquí encima</span>
+</div>
+
+<main>
+  <div class="portada">
+    <div class="texto">
+      <div class="marca">
+        <svg viewBox="0 0 46 24" aria-hidden="true"><g fill="#fff"><circle cx="12" cy="12" r="11"/><circle cx="34" cy="12" r="11"/></g><g fill="#260a14"><circle cx="16" cy="12" r="6"/><circle cx="38" cy="12" r="6"/></g></svg>
+        <span data-t="nombre">Quién no me sigue</span>
+      </div>
+      <div class="idiomas" id="idiomas" role="group" aria-label="Idioma">
+        <button type="button" data-idioma="es" lang="es" aria-label="Español">ES</button>
+        <button type="button" data-idioma="en" lang="en" aria-label="English">EN</button>
+      </div>
+      <h1 data-t="titulo">¿A quién sigues que no te sigue?</h1>
+      <p class="entrada" data-t="entrada">Averígualo con un clic desde tu Instagram. Sin contraseña, sin descargar archivos y sin copiar nombres.</p>
+      <div class="acciones" id="acciones">
+        <a class="boton solo-pc" id="boton" data-t="nombre" href="https://www.instagram.com/">Quién no me sigue</a>
+        <a class="boton solo-movil" id="empezar" data-t="empezar" href="#pasos-movil">Ver los pasos</a>
+        <button class="secundario" id="ejemplo" type="button" aria-pressed="false">Ver un ejemplo</button>
+      </div>
+      <p class="pista solo-movil" data-t="pistaMovil">En el celular se prepara una sola vez y lleva unos minutos. Después lo tendrás siempre a mano. Desde una computadora es más rápido.</p>
+      <p class="pista solo-pc" id="pista" data-t="pista">Arrastra el botón amarillo a tu barra de marcadores. Si no la ves, pulsa <kbd id="atajo">Ctrl + Mayús + B</kbd>.</p>
+      <p class="pista" id="despues" data-t="despues" role="status" hidden>¿Ya está en tu barra? Entonces <a href="https://www.instagram.com/" target="_blank" rel="noopener"><b>abre Instagram</b></a> y haz clic en él. Si no ha caído bien, vuelve a arrastrarlo.</p>
+      <span id="anuncio" role="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></span>
+    </div>
+    <div class="muro" id="muro" role="img" aria-label="Muro de retratos ilustrados: quienes te siguen miran hacia tu cursor y quienes no te siguen están de espaldas">
+      <div class="casillas" id="casillas"></div>
+    </div>
+  </div>
+
+  <ol class="pasos movil solo-movil" id="pasos-movil"></ol>
+  <ol class="pasos solo-pc">
+    <li class="paso">
+      <div><h2 data-t="paso1">Arrastra el botón</h2><p data-t="paso1b">Llévalo hasta la barra de marcadores. Solo hay que hacerlo la primera vez.</p></div>
+      <div class="escena" aria-hidden="true">
+        <div class="ventana">
+          <div class="pestana"><i></i><i></i><i></i></div>
+          <div class="barra"><span class="hueco" data-t="nombre">Quién no me sigue</span></div>
+          <div class="mini"><svg viewBox="0 0 46 24"><g fill="#fff"><circle cx="12" cy="12" r="11"/><circle cx="34" cy="12" r="11"/></g><g fill="#260a14"><circle cx="9" cy="7.5" r="6"/><circle cx="31" cy="7.5" r="6"/></g></svg></div>
+        </div>
+        <div class="ficha vuelo"><span data-t="nombre">Quién no me sigue</span>
+          <svg viewBox="0 0 24 28"><path d="M4 2v19l5-4 4 9 4-2-4-8h7Z" fill="#fff" stroke="#260a14" stroke-width="2" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </li>
+    <li class="paso">
+      <div><h2 data-t="paso2">Abre Instagram</h2><p data-t="paso2b">Entra en <a href="https://www.instagram.com/" target="_blank" rel="noopener">instagram.com</a> con tu sesión iniciada, como siempre.</p></div>
+      <div class="escena" aria-hidden="true">
+        <div class="ventana">
+          <div class="pestana"><i></i><i></i><i></i>Instagram</div>
+          <div class="barra"><span class="ficha" data-t="nombre">Quién no me sigue</span></div>
+          <div class="publicacion" id="publicacion"></div>
+        </div>
+      </div>
+    </li>
+    <li class="paso">
+      <div><h2 data-t="paso3">Haz clic en el marcador</h2><p data-t="paso3b">La lista aparece encima de Instagram. Con 1.000 cuentas entre seguidos y seguidores tarda alrededor de un minuto y medio.</p></div>
+      <div class="escena" aria-hidden="true"><div class="lista"><strong data-t="noSiguen">No te siguen</strong><ul id="lista"></ul></div></div>
+    </li>
+  </ol>
+
+  <div class="saber">
+    <div class="rejilla">
+      <h2 data-t="antes">Antes de usarlo</h2>
+      <dl>
+        <div><dt data-t="datos">Tus datos no salen de tu navegador</dt><dd data-t="datosb">Se usa la sesión que ya tienes abierta en Instagram. Esta web no recibe tu contraseña, tu usuario ni tus listas.</dd></div>
+        <div><dt data-t="mira">Solo mira, no toca</dt><dd data-t="mirab">No deja de seguir a nadie por ti. Pulsa una cuenta de la lista para abrir su perfil y decide tú.</dd></div>
+        <div><dt data-t="oficial">No es una función oficial</dt><dd data-t="oficialb">Instagram no permite la recogida automática de datos y puede limitar tu cuenta temporalmente. El análisis va despacio para reducir ese riesgo, pero no lo elimina. No lo uses varias veces seguidas.</dd></div>
+        <div class="solo-pc"><dt data-t="navegadores">Para Chrome, Edge, Brave y Opera</dt><dd data-t="navegadoresb">Si un día deja de funcionar, vuelve aquí, borra el marcador antiguo y arrastra el botón otra vez para tener la última versión. Haz lo mismo para cambiar el idioma de la lista.</dd></div>
+        <div class="solo-movil"><dt id="compatible"></dt><dd id="compatibleb"></dd></div>
+      </dl>
+    </div>
+    <div class="fila" id="fila" aria-hidden="true"></div>
+  </div>
+</main>
+<footer data-t="pie">Proyecto independiente, sin relación con Instagram ni con Meta. Las cuentas que aparecen son inventadas.</footer>
+
+<script src="analizador.js"></script>
+<script src="textos.js"></script>
+<script src="personas.js"></script>
+<script src="marcador.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>
