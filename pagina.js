@@ -114,17 +114,20 @@
   const TRAZOS = {
     estrella: 'M12 3l2.700 5.800 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3.100 1.200-6.200L3 9.600l6.300-.8Z',
     lupa: 'M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13ZM15.500 15.500 21 21',
-    copiar: 'M9 9h11v11H9ZM5 15H4V4h11v1',
     libro: 'M12 6c-2-1.700-5-2-9-2v14c4 0 7 .3 9 2 2-1.700 5-2 9-2V4c-4 0-7 .3-9 2Zm0 0v14',
     compartir: 'M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2',
     atajo: 'M12 3l9 5-9 5-9-5ZM3 13l9 5 9-5',
+    pagina: 'M4 5h16v7H4ZM4 16h16M4 20h9',
+    pestanas: 'M9 9h11v11H9ZM5 15H4V4h11v1',
+    atras: 'M15 5l-7 7 7 7',
   };
   const icono = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${TRAZOS[n]}"/></svg>`;
   // Dibujo de lo que se ve en el teléfono; "aqui" marca lo que hay que tocar.
-  const escena = ({ barra, menu, filas }) => `<div class="escena" aria-hidden="true"><div class="ventana">
-    ${barra ? `<div class="direccion"><span>${barra}</span>${menu ? `<i class="${menu === 'puntos' ? 'puntos' : 'compartir'} aqui">${menu === 'puntos' ? '' : icono(menu)}</i>` : ''}</div>` : ''}
+  const escena = ({ barra, antes, menu, filas, herramientas }) => `<div class="escena" aria-hidden="true"><div class="ventana">
+    ${barra ? `<div class="direccion">${antes ? `<i class="aqui">${icono(antes)}</i>` : ''}<span>${barra}</span>${menu ? `<i class="${menu} aqui"></i>` : ''}</div>` : ''}
     ${(filas || []).map(({ icono: n, campo, texto, detalle, interruptor, aqui }) => `<div class="fila-tel${aqui ? ' aqui' : ''}${campo ? ' campo' : ''}">
       ${n ? icono(n) : ''}<div>${campo ? `<small>${campo}</small>` : ''}${texto}${detalle ? `<small>${detalle}</small>` : ''}</div>${interruptor ? '<b></b>' : ''}</div>`).join('')}
+    ${herramientas ? `<div class="herramientas">${['atras', 'compartir', 'libro', 'pestanas'].map((n) => `<i${n === herramientas ? ' class="aqui"' : ''}>${icono(n)}</i>`).join('')}</div>` : ''}
   </div></div>`;
   const ponerPasos = () => {
     if (aparato === 'pc') return;
